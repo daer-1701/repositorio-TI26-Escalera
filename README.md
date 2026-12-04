@@ -1,7 +1,7 @@
 # Detección de fraude bancario
 David Andrés Escalera Rocha · LI22 · Universidad del Valle
 
-[Informe](docs/informe_final.pdf) · [Presentación](docs/presentacion.pdf) · [Guía de defensa](docs/guia_defensa.pdf)
+[Informe](docs/informe_final.pdf) · [Presentación](docs/presentacion.pdf)
 
 ## Reproducir
 Usar Python 3.12 en un entorno virtual. Desde la raíz ejecutar:
@@ -12,7 +12,7 @@ Obtener train_transaction.csv de [IEEE-CIS Fraud Detection](https://www.kaggle.c
 
 Ejecutar python proyecto.py o abrir jupyter lab y ejecutar los seis notebooks en orden desde 01 hasta 06. Los gráficos y la comparación se guardan en data/processed. Usar únicamente los pickle generados localmente.
 
-## Defensa
+## Cómo interpretar los resultados
 1. Mostrar el desbalance en 01 y explicar el corte temporal de 02.
 2. Ejecutar 03 y comparar los dos umbrales. Bajar el corte recuperó 892 fraudes adicionales.
 3. En 04 mostrar por qué el ruido tiene menor tasa de fraude. La etiqueta interviene después del agrupamiento.
