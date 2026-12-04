@@ -91,11 +91,13 @@ for eps in [.6,.8,1.0]:
         sample['grupo'] = labels
 print(sample.groupby('grupo').TransactionAmt.agg(['size','median']).nlargest(6,'size'))
 print(sample.groupby(sample.grupo == -1).isFraud.agg(['size','mean']))
+plt.figure(figsize=(7, 4))
 plt.scatter(sample.previas,sample.TransactionAmt,c=np.where(sample.grupo==-1,'tomato','steelblue'),s=4)
 plt.xlabel('Historial logarítmico')
 plt.ylabel('Monto logarítmico')
 plt.title('Ruido en rojo y grupos en azul')
-plt.savefig(out/'grupos.png')
+plt.tight_layout()
+plt.savefig(out/'grupos.png', dpi=150)
 plt.show()
 # %%
 data = pd.read_pickle(out/'riesgo.pkl')
@@ -131,8 +133,12 @@ for i in range(2000):
     score,_ = episode(rows,'agente',max(.02,1-i/1600),True)
     history.append(score)
 print(np.mean(history[:100]),np.mean(history[-100:]))
-pd.Series(history).rolling(100).mean().plot(xlabel='Episodio',ylabel='Recompensa media de 100 episodios')
-plt.savefig(out/'agente.png')
+fig, ax = plt.subplots(figsize=(7, 4))
+pd.Series(history).rolling(100).mean().plot(
+    ax=ax, xlabel='Episodio', ylabel='Recompensa media de 100 episodios'
+)
+plt.tight_layout()
+plt.savefig(out/'agente.png', dpi=150)
 plt.show()
 test = data.query('parte == 2')
 results = []

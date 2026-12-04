@@ -1,7 +1,7 @@
 # Detección de fraude bancario
 David Andrés Escalera Rocha · LI22 · Universidad del Valle
 
-[Informe](docs/informe_final.pdf) · [Presentación](docs/presentacion.pdf)
+[Informe](docs/informe_final.pdf) · [Presentación](docs/presentacion.pdf) · [Guía de defensa](docs/guia_defensa.pdf)
 
 ## Reproducir
 Usar Python 3.12 en un entorno virtual. Desde la raíz ejecutar:
